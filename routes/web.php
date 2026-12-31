@@ -1,0 +1,38 @@
+<?php
+use App\Http\Controllers\{AdminController,AuthController,CartController,CatalogController,CheckoutController,VendorController};
+use Illuminate\Support\Facades\Route;
+Route::get('/',[CatalogController::class,'index'])->name('home');
+Route::get('/products/{product:slug}',[CatalogController::class,'show'])->name('products.show');
+Route::get('/cart',[CartController::class,'index'])->name('cart.index');
+Route::post('/cart',[CartController::class,'store'])->name('cart.store');
+Route::delete('/cart/{product}',[CartController::class,'destroy'])->name('cart.destroy');
+Route::get('/checkout',[CheckoutController::class,'create'])->name('checkout.create');
+Route::post('/checkout',[CheckoutController::class,'store'])->name('checkout.store');
+Route::get('/checkout/success/{order}',[CheckoutController::class,'success'])->name('checkout.success');
+Route::middleware('guest')->group(function(){
+    Route::get('/login',[AuthController::class,'showLogin'])->name('login');
+    Route::post('/login',[AuthController::class,'login']);
+    Route::get('/register',[AuthController::class,'showRegister'])->name('register');
+    Route::post('/register',[AuthController::class,'register']);
+    Route::get('/vendor/register',[AuthController::class,'showVendorRegister'])->name('vendor.register');
+    Route::post('/vendor/register',[AuthController::class,'vendorRegister']);
+});
+Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->name('logout');
+Route::middleware(['auth','role:vendor'])->prefix('vendor')->name('vendor.')->group(function(){
+    Route::get('/dashboard',[VendorController::class,'dashboard'])->name('dashboard');
+    Route::get('/products',[VendorController::class,'products'])->name('products');
+    Route::post('/products',[VendorController::class,'storeProduct'])->name('products.store');
+    Route::get('/payouts',[VendorController::class,'payouts'])->name('payouts');
+    Route::post('/payouts',[VendorController::class,'storePayout'])->name('payouts.store');
+});
+Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group(function(){
+    Route::get('/',[AdminController::class,'dashboard'])->name('dashboard');
+    Route::get('/vendors',[AdminController::class,'vendors'])->name('vendors');
+    Route::patch('/vendors/{vendor}',[AdminController::class,'updateVendor'])->name('vendors.update');
+    Route::get('/products',[AdminController::class,'products'])->name('products');
+    Route::patch('/products/{product}',[AdminController::class,'updateProduct'])->name('products.update');
+    Route::get('/orders',[AdminController::class,'orders'])->name('orders');
+    Route::patch('/orders/{order}',[AdminController::class,'updateOrder'])->name('orders.update');
+    Route::get('/payouts',[AdminController::class,'payouts'])->name('payouts');
+    Route::patch('/payouts/{payout}',[AdminController::class,'updatePayout'])->name('payouts.update');
+});

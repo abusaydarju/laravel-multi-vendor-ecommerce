@@ -22,6 +22,30 @@ architecture used in production — no production code or customer data.
 - Tracking-ready events: ViewContent, AddToCart, InitiateCheckout, Purchase
   (data-layer hooks for Meta Pixel / CAPI / GA4, placeholder IDs in `.env.example`)
 
+## Screenshots
+
+All screenshots use the seeded fake demo data.
+
+**Catalog** — approved products from approved vendors, with categories and search.
+
+![Catalog home page](docs/screenshots/home.png)
+
+**Product page** — price, stock and seller shop.
+
+![Product detail page](docs/screenshots/product.png)
+
+**COD checkout** — guest checkout with delivery-zone charges and order summary.
+
+![Cash on delivery checkout](docs/screenshots/checkout.png)
+
+**Vendor dashboard** — approval status, commission rate, available balance and sub-orders.
+
+![Vendor dashboard](docs/screenshots/vendor-dashboard.png)
+
+**Admin dashboard** — pending vendors, products, orders and payouts at a glance.
+
+![Admin dashboard](docs/screenshots/admin.png)
+
 ## Tech stack
 
 PHP 8.3 · Laravel 13 · MySQL-ready (SQLite for local demo and tests) ·
